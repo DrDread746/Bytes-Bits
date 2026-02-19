@@ -1,0 +1,69 @@
+<!-- <div class="admin-title">
+    <h2>Blogs</h2>
+    <a href="/add-post" class="button">+Add new</a>
+</div>
+
+
+<ul class="admin-posts">
+
+    <% data.forEach( post => { %>
+
+        <li>
+            <a href="/post/<%=post._id%>">
+                <%= post.title %> &nearr;
+            </a>
+            <div class="admin-post-controls">
+                <a href="/edit-post/<%= post._id %>" class="btn">Edit</a>
+
+                <form action="/delete-post/<%= post._id %>?_method=DELETE" method="post">
+                    <input type="submit" value="Delete" class="btn">
+                </form>
+            </div>
+        </li>
+    
+    <% }) %>
+</ul> -->
+
+
+<div class="dashboard-container">
+    <div class="admin-title">
+        <div class="admin-title__text">
+            <h2>Dashboard</h2>
+            <p>You have <%= data.length %> active stories</p>
+        </div>
+        <a href="/add-post" class="add-button">
+            <span>+</span> Add Post
+        </a>
+    </div>
+
+    <ul class="admin-posts">
+        <% data.forEach( post => { %>
+            <li class="admin-post-item">
+                <div class="admin-post-info">
+                    <a href="/post/<%=post._id%>" class="admin-post-link">
+                        <%= post.title %> <span>&nearr;</span>
+                    </a>
+                </div>
+                
+                <div class="admin-post-controls">
+                    <a href="/edit-post/<%= post._id %>" class="control-btn edit-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z"/>
+                        </svg>
+                        Edit
+                    </a>
+
+                    <form action="/delete-post/<%= post._id %>?_method=DELETE" method="post" class="delete-form">
+                        <button type="submit" class="control-btn delete-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </li>
+        <% }) %>
+    </ul>
+</div>

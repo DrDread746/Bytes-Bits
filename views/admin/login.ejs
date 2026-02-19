@@ -1,0 +1,26 @@
+<div class="admin-auth-container">
+    <div class="form-card">
+        <div class="form-card__header">
+            <h3>Sign In</h3>
+            <p>Welcome back! Please enter your details.</p>
+        </div>
+
+        <form action="/admin" method="POST" class="admin-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter Password" name="password" required>
+            </div>
+
+            <input type="submit" value="Login to Dashboard" class="btn btn-full">
+        </form>
+        
+        <div class="form-card__footer">
+            <p>Don't have an account? <a href="/register">Sign up here</a></p>
+        </div>
+    </div>
+</div>

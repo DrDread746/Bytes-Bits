@@ -1,0 +1,1027 @@
+/* =========================================
+   1. VARIABLES & CORE SETUP
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;600;700&display=swap');
+
+:root {
+  --black: #ffffff;      /* Text is now White */
+  --white: #0f172a;      /* Background is now Midnight Navy */
+  --gray: #94a3b8;
+  --bg-solid: #0f172a;   /* Deep Midnight Slate */
+  --accent-soft: rgba(255, 255, 255, 0.05); 
+  --red: #ff4b4b;
+  --font-size-base: 1rem;
+  --border-radius: 16px;
+  
+  --glass-bg: rgba(30, 41, 59, 0.7); /* Dark translucent glass */
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--black);
+  margin: 0;
+  background-color: var(--bg-solid);
+  min-height: 100vh;
+}
+
+/* =========================================
+   2. REUSABLE COMPONENTS (Button Fix)
+   ========================================= */
+a { color: var(--black); text-decoration: none; transition: var(--transition); }
+h1 { font-size: var(--font-size-xl); }
+h2 { font-size: var(--font-size-lg); }
+h3 { font-size: var(--font-size-md); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main { padding: 40px 0; }
+
+.btn {
+  background-color: #ffffff; /* Solid White */
+  border: none;
+  color: #0f172a;           /* Deep Midnight Text for contrast */
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background-color: #f1f5f9; /* Soft white-grey */
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   3. HEADER & NAVIGATION (Polished Dark)
+   ========================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.9); /* Darker for better contrast */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 0;
+}
+
+.header__container {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  gap: 30px;
+}
+
+.header__logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.header__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header__nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.header__nav ul a {
+  padding: 10px 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #94a3b8; /* Muted slate color */
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.header__nav ul a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header__nav ul a.active {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.searchBtn {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.searchBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   4. HOME PAGE (Code Hero & Spacious 3-Column Grid)
+   ========================================= */
+.author { 
+    padding: 60px 0 30px 0; 
+    text-align: center; 
+}
+
+.author__heading {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px 0; 
+    letter-spacing: -2px;
+}
+
+.author__body {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto 40px auto; 
+    line-height: 1.6;
+}
+
+/* --- THE CODE WINDOW HERO --- */
+.hero-code-window {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    margin: 0 auto 60px auto;
+    max-width: 850px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.code-window__header {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.window-title {
+    margin-left: 10px;
+    font-size: 0.75rem;
+    color: #64748b;
+    font-family: 'Courier New', monospace;
+}
+
+.code-window__body {
+    padding: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Syntax Highlighting */
+.code-keyword { color: #c678dd; }
+.code-func { color: #61afef; }
+.code-string { color: #98c379; }
+.code-variable { color: #e06c75; }
+.code-comment { color: #5c6370; font-style: italic; }
+
+/* --- GRID & CARDS --- */
+.articles__heading {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2.5rem;
+    margin-top: 1rem;
+    margin-bottom: 5rem; /* Space to prevent collision with pagination button */
+}
+
+.article-card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.article-card:hover {
+    transform: translateY(-10px);
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.card-link { 
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+}
+
+.card-title { 
+    font-size: 1.5rem;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.card-footer {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #64748b;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-likes {
+    display: inline-flex; /* Changed to inline-flex for better alignment */
+    align-items: center;
+    gap: 6px;
+    color: #ffffff; /* Replaced red with white to match palette */
+}
+
+.card-likes svg {
+    overflow: visible; /* Fixes the cut-off / clipped heart issue */
+    display: block;
+}
+
+/* =========================================
+   5. SEARCH BAR (Aligned to Nav Bar Width)
+   ========================================= */
+.searchBar {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px; 
+    background: rgba(15, 23, 42, 0.98); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2000;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), visibility 0.4s;
+    display: flex;
+    align-items: center;
+}
+
+/* Using a class to handle visibility makes the transition smoother */
+.searchBar.open {
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.search__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px; /* This ensures it matches your Nav Bar exactly */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.search__form {
+    flex-grow: 1;
+}
+
+.search__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    color: var(--gray);
+    pointer-events: none;
+    z-index: 5;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 20px 12px 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #ffffff;
+    outline: none;
+    transition: var(--transition);
+}
+
+#searchInput:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+#searchClose {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gray);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+#searchClose:hover {
+    background: rgba(255, 75, 75, 0.1);
+    color: #ff4b4b;
+    border-color: rgba(255, 75, 75, 0.2);
+}
+
+/* =========================================
+   6. ADMIN AUTH (Balanced & Proportionate)
+   ========================================= */
+.admin-auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 20px;
+}
+
+.form-card {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px; /* Reduced width for better proportions */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: left;
+}
+
+.form-card__header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-card__header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+.form-card__header p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.admin-form .form-group {
+    margin-bottom: 24px; /* Increased vertical rhythm */
+}
+
+.admin-form label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray);
+    margin-bottom: 8px;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="password"] {
+    width: 100%;
+    padding: 12px 16px; /* Balanced padding */
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.admin-form input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-card__footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+}
+
+.form-card__footer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-card__footer a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   7. FOOTER & PAGINATION
+   ========================================= */
+.footer { padding: 4rem 0; text-align: center; font-weight: 300; }
+
+.pagination-wrapper { text-align: center; margin: 40px 0; }
+
+.pagination-btn {
+  background: var(--black);
+  color: black;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* =========================================
+   8. ADMIN FORMS (Centered & Balanced)
+   ========================================= */
+
+/* Ensure padding doesn't increase width on all form elements */
+.admin-form *, .admin-form *::before, .admin-form *::after {
+    box-sizing: border-box;
+}
+
+.form-container {
+    max-width: 850px; /* Slightly wider for better writing space */
+    margin: 60px auto;
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid var(--glass-border);
+    padding: 40px; /* Uniform internal padding */
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Ensures form fills the container */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.admin-form input[type="text"],
+.admin-form textarea {
+    width: 100%; /* Locked to container width */
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.admin-form textarea {
+    min-height: 300px;
+    resize: vertical;
+}
+
+/* Focus state with a subtle glow */
+.admin-form input[type="text"]:focus,
+.admin-form textarea:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Keeps button to the right */
+    margin-top: 20px;
+}
+
+.btn-publish {
+    min-width: 180px; /* Prevents button from looking too small */
+    justify-content: center;
+}
+
+/* --- EDIT PAGE SPECIFICS --- */
+.edit-actions {
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.danger-zone {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.delete-link-btn {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.delete-link-btn:hover {
+    opacity: 1;
+    color: #ff4b4b;
+}
+
+/* Ensure the update button is prominent */
+.btn-publish {
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================
+   9. INDIVIDUAL POST VIEW (Reading Mode)
+   ========================================= */
+.post-container {
+    max-width: 850px; /* Slightly wider for comfortable reading */
+    margin: 40px auto 100px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: #ffffff;
+    transform: translateX(-5px);
+}
+
+.post__header {
+    text-align: left; /* Changed from center for a more modern, asymmetrical look */
+    margin-bottom: 4rem;
+    border-left: 4px solid rgba(255, 255, 255, 0.1); /* Subtle vertical accent */
+    padding-left: 30px;
+}
+
+.post__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1.5px;
+}
+
+.post__meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.author-badge {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+}
+
+.author-label { color: var(--gray); margin-right: 5px; }
+.author-name { color: #ffffff; font-weight: 600; }
+
+.post__date {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-family: 'Courier New', monospace; /* Technical feel */
+}
+
+/* THE CONTENT AREA */
+.post__body {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #cbd5e1; /* Softer white for less eye-strain */
+    white-space: pre-line;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Removing the Red from Likes globally */
+.card-likes, .article-list__stats {
+    color: #ffffff !important; /* Forces white */
+    opacity: 0.8;
+}
+
+.card-likes svg, .article-list__stats svg {
+    fill: none; /* Makes it an outline heart instead of solid red */
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* Subtle "End of Post" Marker */
+.post__body::after {
+    content: '///';
+    display: block;
+    margin-top: 60px;
+    color: rgba(255, 255, 255, 0.1);
+    text-align: center;
+    letter-spacing: 10px;
+}
+
+/* =========================================
+   10. SEARCH RESULTS (Modern List Style)
+   ========================================= */
+.article-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 900px; /* Centered and readable */
+}
+
+.article-list__item {
+    margin-bottom: 12px;
+    background: rgba(30, 41, 59, 0.4); /* Subtle glass */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: var(--transition);
+}
+
+.article-list__item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(8px); /* Subtle slide-in effect */
+}
+
+.article-list__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    text-decoration: none;
+}
+
+.article-list__main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.article-list__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.article-list__date {
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.article-list__stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff; /* Reverted to White/Slate palette */
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.article-list__item:hover .article-list__stats {
+    opacity: 1;
+}
+
+/* Empty State */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+}
+
+/* =========================================
+   11. ADMIN DASHBOARD (Polished Manage View)
+   ========================================= */
+.dashboard-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.admin-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-title h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.admin-title p {
+    color: var(--gray);
+    margin: 5px 0 0 0;
+    font-size: 0.95rem;
+}
+
+/* The "+ Add Post" Button */
+.add-button {
+    background: #ffffff;
+    color: #0f172a;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.add-button span {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.add-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Post List Item */
+.admin-posts {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px 30px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.admin-post-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.admin-post-link {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-post-link span {
+    color: var(--gray);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.admin-post-item:hover .admin-post-link span {
+    transform: translate(3px, -3px);
+    color: #ffffff;
+}
+
+/* Control Buttons (Edit/Delete) */
+.admin-post-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.edit-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.delete-btn {
+    border: 1px solid rgba(255, 75, 75, 0.1);
+    color: var(--gray); /* Muted by default to avoid too much red */
+}
+
+.delete-btn:hover {
+    background: rgba(255, 75, 75, 0.1);
+    color: #ff4b4b;
+    border-color: rgba(255, 75, 75, 0.3);
+}
+
+.delete-form {
+    margin: 0;
+}
+
+
+/* =========================================
+   12. 404 ERROR PAGE (Refined & Standardized)
+   ========================================= */
+.error-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh; /* Slightly taller for better centering */
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.error-code {
+    font-size: clamp(6rem, 18vw, 12rem); /* Dynamic sizing */
+    font-weight: 800;
+    line-height: 1;
+    margin: 0;
+    
+    /* Gradient Text Effect with Standard Fallbacks */
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Final fallback for transparency */
+    
+    opacity: 0.9;
+    letter-spacing: -5px;
+}
+
+.error-divider {
+    width: 80px;
+    height: 4px;
+    background: #ffffff;
+    margin: 10px auto 30px auto;
+    border-radius: 10px;
+    opacity: 0.3;
+}
+
+.error-message {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.error-description {
+    color: var(--gray);
+    max-width: 450px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.path-text {
+    font-family: 'Courier New', monospace;
+    background: rgba(224, 108, 117, 0.1); /* Subtle red tint */
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #e06c75; 
+    font-size: 0.9rem;
+}
+
+.error-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap; /* Wraps buttons on very small screens */
+}
+
+/* Secondary Button Style */
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Background Technical Element */
+.error-bg-code {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.04;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    pointer-events: none;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+

@@ -1,0 +1,19 @@
+<div class="error-container">
+    <div class="error-content">
+        <h1 class="error-code">404</h1>
+        <div class="error-divider"></div>
+        <h2 class="error-message">File Not Found</h2>
+        <p class="error-description">
+            The path <span class="path-text">"<%= currentPath %>"</span> does not exist in our repository.
+        </p>
+        
+        <div class="error-actions">
+            <a href="/" class="btn">Return to Dashboard</a>
+            <button onclick="history.back()" class="btn-outline">Go Back</button>
+        </div>
+    </div>
+
+    <div class="error-bg-code">
+        <pre><code>{ "status": 404, "error": "Not Found", "message": "Terminal error: Resource missing" }</code></pre>
+    </div>
+</div>

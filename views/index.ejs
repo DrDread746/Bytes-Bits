@@ -1,0 +1,58 @@
+<div class="author">
+    <h1 class="author__heading" id="typewriter-text" data-text="Welcome <%= curruser.username %>..."></h1>
+    <p class="author__body">Thoughts, tips, and tales — all in one place.</p>
+</div>
+
+<div class="hero-container">
+    <!-- <img src="/img/hero-image.webp" alt="xyz" class="hero-image"> -->
+        <div class="hero-code-window">
+        <div class="code-window__header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span class="window-title">index.js — Bytes&Bits</span>
+        </div>
+        <div class="code-window__body">
+            <pre><code><span class="code-keyword">const</span> <span class="code-func">explore</span> = () => {
+        <span class="code-string">'Curiosity'</span>.map(idea => {
+            <span class="code-keyword">return</span> <span class="code-variable">innovation</span>(idea);
+        });
+    };
+    <span class="code-comment">// Welcome to my digital workspace...</span>
+    <span class="code-func">explore</span>();</code></pre>
+        </div>
+    </div>
+</div>
+
+<section class="articles">
+    <h2 class="articles__heading">Featured Blogs</h2>
+
+    <div class="article-grid">
+        <% data.forEach(post => { %>
+            <article class="article-card">
+                <a href="/post/<%= post._id %>" class="card-link">
+                    <div class="card-content">
+                        <h3 class="card-title"><%= post.title %></h3>
+                        <div class="card-footer">
+                            <span class="card-date"><%= post.createdAt.toDateString() %></span>
+                            <span class="card-likes">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart-fill" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+                                </svg>
+                                <%= post.likes %>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+        <% }); %>
+    </div>
+
+    <% if (nextPage != null) { %>
+        <div class="pagination-wrapper">
+            <a href="/mainPage/?page=<%= nextPage %>" class="pagination-btn">View Older Posts</a>
+        </div>
+    <% } %>
+</section>
+
+<script src="/js/typewriter.js" defer></script>
